@@ -24,6 +24,30 @@
           "value": "统一的多项式估计将同时控制所有图及所有可达秩下表示任意生成变换所需的弧生成元个数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=2 a one-arc digraph gives a length-one generated map. An edgeless graph supplies no membership witness and contributes no constraint or empty maximum to the Lean statement. The identity evaluation of the empty word is excluded from membership and the conclusion. A natural exponent of zero is allowed.",
+        "correspondence": {
+          "conclusion": "A single pair of naturals C and k with C positive gives, for each such α, a nonempty E-word for the entire function α of length at most C times n to the power k.",
+          "correspondence": "A natural monomial bound bounds the source maximum. A polynomial upper bound on n at least 2 is dominated by a natural monomial using the degree and an integer above the sum of absolute coefficients. The fixed-size graph and transformation sets are finite, and every generated transformation has a least witness length.",
+          "definitions": "Pages 1–2 define the simple digraph, the arc sending its tail to its head, the generated subsemigroup of singular maps and the shortest expression length. Page 10, Claim 3.4, explicitly applies word letters in their listed order.",
+          "hypotheses": "For every natural n at least 2, E is a loopless directed relation on Fin n and α is the value of a nonempty word whose letters all belong to E. Fin n labels the same vertices as [n] via the index shift by one.",
+          "reviewer": "site-review-M0DVqhboCo3XENlVxPXsi9zCt0x3BGI8txTQXWhyLVE",
+          "scope": "Section 1 uses connected in the directed path-comparability sense. To recover the all-digraph formulation from that convention, topologically order the strong components and insert one new vertex between each adjacent pair, with arcs from the earlier component through that vertex to the next component. The augmented digraph meets the convention and has at most 2n−1 vertices. Extend α by fixing the new vertices. In any representing word each new vertex must stay fixed throughout because leaving it precludes return. No old vertex can enter a new vertex because it would then coincide permanently with that fixed image. The added arcs thus act trivially on the running transformation and can be erased. A connected-case bound C·m^k gives C·2^k·n^k in the frozen graph domain.",
+          "source_statement": "arXiv:1602.00935v1, §3, Problem 1 on printed and PDF page 9, asks whether the maximum shortest word length on n vertices has a polynomial upper bound."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the word evaluation and membership used by the proposition. The statement requires no pebble-motion premise. The later written proof and conditional Lean developments are credited in the dossier as separate evidence.",
+        "domains": "The graph ranges over all finite simple digraphs of order at least two, with antiparallel arcs allowed, and all nonempty arc-generated full transformations. Generated maps have rank at most n−1 after the first arc, so the target covers all attainable ranks.",
+        "evidence": {
+          "audit_sha256": "0b36bbea530f2cbe7432ee19152673e1e6b4312df94006ba2a9c957603241066",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c395f254bdf0013f1142bfd595e2119557cf29126fc6a63bce6b4c66c21d733c"
+        },
+        "nonvacuity": "With n=2 and the single arc 0→1, its singleton word acts as the constant map to 1. This gives a concrete α satisfying the target’s quantified membership premise.",
+        "preparer": "site-publication-d2447deb110389616e1ecc8f81adc7db46bde5d0",
+        "reviewer": "site-review-M0DVqhboCo3XENlVxPXsi9zCt0x3BGI8txTQXWhyLVE",
+        "source_sha256": "807f8b39aea9779ca3238d8b7bb727f3c9741ca086d89920ca18424e5866ddff",
+        "target_digest": "c733cfd9ea228844a5aa48fcca0c9352c22150f0d13647ac92590a6e94912996"
+      },
       "source": {
         "authors": [
           "P. J. Cameron",
@@ -37,7 +61,7 @@
         "revision": "d2447deb110389616e1ecc8f81adc7db46bde5d0",
         "sha256": "807f8b39aea9779ca3238d8b7bb727f3c9741ca086d89920ca18424e5866ddff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c733cfd9ea228844a5aa48fcca0c9352c22150f0d13647ac92590a6e94912996"
     }
   }

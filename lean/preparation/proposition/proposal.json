@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A simple digraph has no loops or multiple arcs and may contain both directions between distinct vertices.",
+      "id": "finite-loopless-graph",
+      "lean_fragment": "∀ (E : Fin n → Fin n → Prop), (∀ u, ¬ E u u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $n\\ge 2$, every simple digraph $D$ on $[n]=\\{1,\\ldots,n\\}$",
+      "id": "vertex-domain",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The arc-generated semigroup $\\langle D\\rangle$ consists of the transformations obtained from nonempty finite words $e_{u_1v_1}\\cdots e_{u_mv_m}$ acting from left to right, so its value as a function is $e_{u_mv_m}\\circ\\cdots\\circ e_{u_1v_1}$.",
+      "id": "generator-and-order",
+      "lean_fragment": "w.foldl (fun (f : Fin n → Fin n) (e : Fin n × Fin n) =>\n    fun x => if f x = e.1 then e.2 else f x) id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every transformation $\\alpha\\in\\langle D\\rangle$, there is a nonempty word in the arcs of $D$ that evaluates to the entire transformation $\\alpha$",
+      "id": "generated-transformations",
+      "lean_fragment": "(∃ w : List (Fin n × Fin n),\n            CameronArcWord.IsWord E w ∧ CameronArcWord.eval w = α) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source takes $\\ell(D)=\\max_{\\alpha\\in\\langle D\\rangle}\\ell(D,\\alpha)$ and $\\ell_{\\max}(n)=\\max_{D:V(D)=[n]}\\ell(D)$.",
+      "id": "extremal-length",
+      "lean_fragment": "∃ w : List (Fin n × Fin n),\n            CameronArcWord.IsWord E w ∧ CameronArcWord.eval w = α ∧\n              w.length ≤ C * n ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist natural numbers $C>0$ and $k\\ge 0$, independent of $n$, the digraph and the transformation",
+      "id": "uniform-polynomial",
+      "lean_fragment": "∃ C k : ℕ, 0 < C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 1 notes the authors' connected-digraph convention.",
+      "id": "connected-convention",
+      "lean_fragment": "∀ (E : Fin n → Fin n → Prop), (∀ u, ¬ E u u) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2447deb110389616e1ecc8f81adc7db46bde5d0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the uniform bound directly as a bounded nonempty witness word. It records all vertex images, keeps the order of arc action, and makes the graph and transformation quantifiers explicit.",
+      "credit": "P. J. Cameron, A. Castillo-Ramirez, M. Gadouleau and J. D. Mitchell posed Problem 1 in arXiv:1602.00935v1. The fixed TrureTuring dossier records the later affirmative written argument using Nebel’s directed pebble bound and identifies the remaining condition on its Lean results.",
+      "motivation": "The paper determines exact extremal lengths for acyclic digraphs and studies bounds for strong tournaments. Problem 1 asks for one polynomial that controls the shortest arc expression of every generated transformation across the full class.",
+      "statement": "Is the maximal minimum word length $\\ell_{\\max}(n)$ bounded above by a polynomial in $n$?\n\nEquivalently, do there exist natural numbers $C>0$ and $k\\ge 0$, independent of $n$, the digraph and the transformation, such that for every $n\\ge 2$, every simple digraph $D$ on $[n]=\\{1,\\ldots,n\\}$ and every transformation $\\alpha\\in\\langle D\\rangle$, there is a nonempty word in the arcs of $D$ that evaluates to the entire transformation $\\alpha$ and has length at most $Cn^k$?",
+      "title": "Cameron et al., Problem 1 on polynomial word length in arc-generated transformation semigroups"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用有界的非空弧词直接表达统一上界，保持原文的弧作用顺序和完整函数等式，并显式量化图和生成变换。",
+      "credit": "P. J. Cameron、A. Castillo-Ramirez、M. Gadouleau 与 J. D. Mitchell 在 arXiv:1602.00935v1 提出第 1 题。固定 TrureTuring 档案记录借助 Nebel 有向棋子移动界的后续书面肯定论证，也登记了 Lean 结果仍依赖的前提。",
+      "motivation": "论文研究无圈有向图的精确极值和强连通锦标赛的词长界。第 1 题进一步询问，是否能用同一个多项式控制所有图中任意生成变换的最短弧词长度。",
+      "statement": "最大最短词长 $\\ell_{\\max}(n)$ 是否存在关于 $n$ 的多项式上界？\n\n等价地，是否存在与 $n$、有向图及变换均无关的自然数 $C>0$ 和 $k\\ge 0$，使得对每个 $n\\ge 2$、顶点集为 $[n]=\\{1,\\ldots,n\\}$ 的每个简单有向图 $D$ 以及每个变换 $\\alpha\\in\\langle D\\rangle$，均存在由 $D$ 的弧组成的非空词，其求值等于整个变换 $\\alpha$，且词长至多为 $Cn^k$？",
+      "title": "Cameron 等人第 1 题：弧生成变换半群的多项式词长上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085134-704D-CameronArcSemigroupPolynomialWordLength",
+  "review_scope": {
+    "boundary_cases": "At n=2 a one-arc digraph gives a length-one generated map. An edgeless graph supplies no membership witness and contributes no constraint or empty maximum to the Lean statement. The identity evaluation of the empty word is excluded from membership and the conclusion. A natural exponent of zero is allowed.",
+    "correspondence": {
+      "conclusion": "A single pair of naturals C and k with C positive gives, for each such α, a nonempty E-word for the entire function α of length at most C times n to the power k.",
+      "correspondence": "A natural monomial bound bounds the source maximum. A polynomial upper bound on n at least 2 is dominated by a natural monomial using the degree and an integer above the sum of absolute coefficients. The fixed-size graph and transformation sets are finite, and every generated transformation has a least witness length.",
+      "definitions": "Pages 1–2 define the simple digraph, the arc sending its tail to its head, the generated subsemigroup of singular maps and the shortest expression length. Page 10, Claim 3.4, explicitly applies word letters in their listed order.",
+      "hypotheses": "For every natural n at least 2, E is a loopless directed relation on Fin n and α is the value of a nonempty word whose letters all belong to E. Fin n labels the same vertices as [n] via the index shift by one.",
+      "reviewer": "site-review-M0DVqhboCo3XENlVxPXsi9zCt0x3BGI8txTQXWhyLVE",
+      "scope": "Section 1 uses connected in the directed path-comparability sense. To recover the all-digraph formulation from that convention, topologically order the strong components and insert one new vertex between each adjacent pair, with arcs from the earlier component through that vertex to the next component. The augmented digraph meets the convention and has at most 2n−1 vertices. Extend α by fixing the new vertices. In any representing word each new vertex must stay fixed throughout because leaving it precludes return. No old vertex can enter a new vertex because it would then coincide permanently with that fixed image. The added arcs thus act trivially on the running transformation and can be erased. A connected-case bound C·m^k gives C·2^k·n^k in the frozen graph domain.",
+      "source_statement": "arXiv:1602.00935v1, §3, Problem 1 on printed and PDF page 9, asks whether the maximum shortest word length on n vertices has a polynomial upper bound."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the word evaluation and membership used by the proposition. The statement requires no pebble-motion premise. The later written proof and conditional Lean developments are credited in the dossier as separate evidence.",
+    "domains": "The graph ranges over all finite simple digraphs of order at least two, with antiparallel arcs allowed, and all nonempty arc-generated full transformations. Generated maps have rank at most n−1 after the first arc, so the target covers all attainable ranks.",
+    "nonvacuity": "With n=2 and the single arc 0→1, its singleton word acts as the constant map to 1. This gives a concrete α satisfying the target’s quantified membership premise.",
+    "preparer": "site-publication-d2447deb110389616e1ecc8f81adc7db46bde5d0",
+    "reviewer": "site-review-M0DVqhboCo3XENlVxPXsi9zCt0x3BGI8txTQXWhyLVE",
+    "source_sha256": "807f8b39aea9779ca3238d8b7bb727f3c9741ca086d89920ca18424e5866ddff",
+    "target_digest": "c733cfd9ea228844a5aa48fcca0c9352c22150f0d13647ac92590a6e94912996"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. J. Cameron",
+      "A. Castillo-Ramirez",
+      "M. Gadouleau",
+      "J. D. Mitchell"
+    ],
+    "locator": "§3, Problem 1, printed and PDF p. 9, “Is ℓmax(n) upper bounded by a polynomial in n?” The arc generators and simple-digraph convention are on p. 1, and evaluation and minimum word length are defined on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Cameron, Castillo-Ramirez, Gadouleau and Mitchell posed Problem 1 in arXiv:1602.00935v1. The fixed TrureTuring archive records a written affirmative proof using Nebel’s directed labeled-pebble theorem and obtains a sixth-power bound. The registered Lean reductions yield a seventh-power estimate under a further uniform pebble-motion premise. The undirected equal-occupied-set cubic bound cited from Kornhauser, Miller and Spirakis remains to be supplied as a formal proof.",
+    "revision": "d2447deb110389616e1ecc8f81adc7db46bde5d0",
+    "sha256": "807f8b39aea9779ca3238d8b7bb727f3c9741ca086d89920ca18424e5866ddff"
+  },
+  "source_digest": "807f8b39aea9779ca3238d8b7bb727f3c9741ca086d89920ca18424e5866ddff",
+  "sources": {
+    "README.md": {
+      "sha256": "807f8b39aea9779ca3238d8b7bb727f3c9741ca086d89920ca18424e5866ddff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Evaluate a list of arcs by applying each arc to the current image. -/\ndef CameronArcWord.eval {n : ℕ} (w : List (Fin n × Fin n)) : Fin n → Fin n :=\n  w.foldl (fun (f : Fin n → Fin n) (e : Fin n × Fin n) =>\n    fun x => if f x = e.1 then e.2 else f x) id\n\n/-- A semigroup word is a nonempty list of allowed arcs. -/\ndef CameronArcWord.IsWord {n : ℕ} (E : Fin n → Fin n → Prop)\n    (w : List (Fin n × Fin n)) : Prop :=\n  w ≠ [] ∧ ∀ e ∈ w, E e.1 e.2\n\n/-- A single polynomial bound for all arc-generated transformations. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C k : ℕ, 0 < C ∧\n    ∀ (n : ℕ), 2 ≤ n →\n      ∀ (E : Fin n → Fin n → Prop), (∀ u, ¬ E u u) →\n        ∀ (α : Fin n → Fin n),\n          (∃ w : List (Fin n × Fin n),\n            CameronArcWord.IsWord E w ∧ CameronArcWord.eval w = α) →\n          ∃ w : List (Fin n × Fin n),\n            CameronArcWord.IsWord E w ∧ CameronArcWord.eval w = α ∧\n              w.length ≤ C * n ^ k\n",
+    "state": "preparing",
+    "target_digest": "c733cfd9ea228844a5aa48fcca0c9352c22150f0d13647ac92590a6e94912996"
+  },
+  "target_id": "proposition"
+}
