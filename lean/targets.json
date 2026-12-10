@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085134-704D-CameronArcSemigroupPolynomialWordLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the maximal minimum word length $\\ell_{\\max}(n)$ bounded above by a polynomial in $n$?\n\nEquivalently, do there exist natural numbers $C>0$ and $k\\ge 0$, independent of $n$, the digraph and the transformation, such that for every $n\\ge 2$, every simple digraph $D$ on $[n]=\\{1,\\ldots,n\\}$ and every transformation $\\alpha\\in\\langle D\\rangle$, there is a nonempty word in the arcs of $D$ that evaluates to the entire transformation $\\alpha$ and has length at most $Cn^k$?",
+          "title": "Cameron et al., Problem 1 on polynomial word length in arc-generated transformation semigroups",
+          "value": "A uniform polynomial estimate would bound the number of allowed arc generators needed to express any attainable transformation of an n-vertex digraph, simultaneously for all ranks and digraphs."
+        },
+        "zh": {
+          "statement": "最大最短词长 $\\ell_{\\max}(n)$ 是否存在关于 $n$ 的多项式上界？\n\n等价地，是否存在与 $n$、有向图及变换均无关的自然数 $C>0$ 和 $k\\ge 0$，使得对每个 $n\\ge 2$、顶点集为 $[n]=\\{1,\\ldots,n\\}$ 的每个简单有向图 $D$ 以及每个变换 $\\alpha\\in\\langle D\\rangle$，均存在由 $D$ 的弧组成的非空词，其求值等于整个变换 $\\alpha$，且词长至多为 $Cn^k$？",
+          "title": "Cameron 等人第 1 题：弧生成变换半群的多项式词长上界",
+          "value": "统一的多项式估计将同时控制所有图及所有可达秩下表示任意生成变换所需的弧生成元个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "P. J. Cameron",
+          "A. Castillo-Ramirez",
+          "M. Gadouleau",
+          "J. D. Mitchell"
+        ],
+        "locator": "§3, Problem 1, printed and PDF p. 9, “Is ℓmax(n) upper bounded by a polynomial in n?” The arc generators and simple-digraph convention are on p. 1, and evaluation and minimum word length are defined on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Cameron, Castillo-Ramirez, Gadouleau and Mitchell posed Problem 1 in arXiv:1602.00935v1. The fixed TrureTuring archive records a written affirmative proof using Nebel’s directed labeled-pebble theorem and obtains a sixth-power bound. The registered Lean reductions yield a seventh-power estimate under a further uniform pebble-motion premise. The undirected equal-occupied-set cubic bound cited from Kornhauser, Miller and Spirakis remains to be supplied as a formal proof.",
+        "revision": "d2447deb110389616e1ecc8f81adc7db46bde5d0",
+        "sha256": "807f8b39aea9779ca3238d8b7bb727f3c9741ca086d89920ca18424e5866ddff"
+      },
+      "state": "preparing",
+      "target_digest": "c733cfd9ea228844a5aa48fcca0c9352c22150f0d13647ac92590a6e94912996"
+    }
+  }
 }
